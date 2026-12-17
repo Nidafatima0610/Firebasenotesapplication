@@ -1,11 +1,11 @@
 {
-    "name": "firebase_notes_application",
-    "short_name": "firebase_notes_application",
+    "name": "NoteFlow",
+    "short_name": "NoteFlow",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#4F46E5",
+    "theme_color": "#4F46E5",
+    "description": "Your Notes. Your Space. Always in Sync.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

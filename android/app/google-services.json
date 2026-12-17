@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "597790541445",
+    "project_id": "noteflow-4b3c4",
+    "storage_bucket": "noteflow-4b3c4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:597790541445:android:6c3b3715b3922058720bec",
+        "android_client_info": {
+          "package_name": "com.example.firebase_notes_application"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxqTYWWf7HqH9eapKBZaGMW_07MNlMy0Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

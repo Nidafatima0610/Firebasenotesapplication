@@ -1,30 +1,92 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:firebase_notes_application/app.dart';
+import 'package:firebase_notes_application/core/constants/app_constants.dart';
+import 'package:firebase_notes_application/core/firebase/firebase_initializer.dart';
+import 'package:firebase_notes_application/models/app_user.dart';
+import 'package:firebase_notes_application/providers/auth_providers.dart';
+import 'package:firebase_notes_application/providers/firebase_providers.dart';
+import 'package:firebase_notes_application/providers/preferences_providers.dart';
+import 'package:firebase_notes_application/services/auth_service.dart';
+import 'package:firebase_notes_application/services/user_firestore_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:firebase_notes_application/main.dart';
+class _SmokeAuthService implements AuthService {
+  @override
+  Stream<AppUser?> authStateChanges() => Stream<AppUser?>.value(null);
+
+  @override
+  AppUser? get currentUser => null;
+
+  @override
+  Future<AppUser> registerWithEmailAndPassword({
+    required String fullName,
+    required String email,
+    required String password,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<void> sendPasswordResetEmail({required String email}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<AppUser> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<AppUser> updateDisplayName({required String fullName}) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> signOut() async {}
+}
+
+class _SmokeProfileService implements UserProfileService {
+  @override
+  Future<AppUser?> fetchUserProfile(String uid) async => null;
+
+  @override
+  Future<void> upsertUserProfile(AppUser user) async {}
+
+  @override
+  Stream<AppUser?> watchUserProfile(String uid) => Stream<AppUser?>.value(null);
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets(
+    'NoteFlowApp renders Splash screen and transitions to Onboarding',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            firebaseInitStatusProvider.overrideWithValue(
+              FirebaseInitStatus.ready,
+            ),
+            sharedPreferencesProvider.overrideWithValue(prefs),
+            authServiceProvider.overrideWithValue(_SmokeAuthService()),
+            userProfileServiceProvider.overrideWithValue(
+              _SmokeProfileService(),
+            ),
+          ],
+          child: const NoteFlowApp(),
+        ),
+      );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      expect(find.text(AppConstants.appName), findsOneWidget);
+      expect(find.text(AppConstants.tagline), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+      await tester.pump(AppConstants.splashMinDuration);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('A calm space built for your best thinking'),
+        findsOneWidget,
+      );
+    },
+  );
 }

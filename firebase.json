@@ -1,0 +1,26 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "noteflow-4b3c4",
+          "appId": "1:597790541445:android:6c3b3715b3922058720bec",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "noteflow-4b3c4",
+          "configurations": {
+            "android": "1:597790541445:android:6c3b3715b3922058720bec",
+            "ios": "1:597790541445:ios:98c550cc28fb2c19720bec",
+            "web": "1:597790541445:web:3878d06b30c22643720bec"
+          }
+        }
+      }
+    }
+  }
+}
